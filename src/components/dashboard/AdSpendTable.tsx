@@ -17,6 +17,7 @@ import {
   TableFooter,
 } from '@/components/ui/table';
 import { formatCurrency } from '@/lib/utils';
+import { Sparklines, SparklinesLine } from 'react-sparklines';
 
 type SpendData = {
   channel: string;
@@ -24,13 +25,16 @@ type SpendData = {
   tofProduction: number;
   mof: number;
   bof: number;
+  sparklineData: number[];
 };
 
+const generateSparklineData = () => Array.from({ length: 30 }, () => Math.random() * 1000);
+
 const spendData: SpendData[] = [
-  { channel: 'Meta', tofSandbox: 1000, tofProduction: 5000, mof: 2000, bof: 1500 },
-  { channel: 'Google', tofSandbox: 1200, tofProduction: 6000, mof: 2500, bof: 1800 },
-  { channel: 'TikTok', tofSandbox: 800, tofProduction: 4000, mof: 1500, bof: 1200 },
-  { channel: 'Other', tofSandbox: 500, tofProduction: 2000, mof: 1000, bof: 800 },
+  { channel: 'Meta', tofSandbox: 1000, tofProduction: 5000, mof: 2000, bof: 1500, sparklineData: generateSparklineData() },
+  { channel: 'Google', tofSandbox: 1200, tofProduction: 6000, mof: 2500, bof: 1800, sparklineData: generateSparklineData() },
+  { channel: 'TikTok', tofSandbox: 800, tofProduction: 4000, mof: 1500, bof: 1200, sparklineData: generateSparklineData() },
+  { channel: 'Other', tofSandbox: 500, tofProduction: 2000, mof: 1000, bof: 800, sparklineData: generateSparklineData() },
 ];
 
 const calculateTotals = (data: SpendData[]) => {
@@ -43,6 +47,15 @@ const calculateTotals = (data: SpendData[]) => {
   const grandTotal = Object.values(columnTotals).reduce((acc, cur) => acc + cur, 0);
   return { ...columnTotals, grandTotal };
 };
+
+const Sparkline = ({ data }: { data: number[] }) => (
+  <div className="w-24 h-8 ml-2">
+    <Sparklines data={data} width={100} height={32}>
+      <SparklinesLine color="hsl(var(--primary))" />
+    </Sparklines>
+  </div>
+);
+
 
 export default function AdSpendTable() {
   const totals = calculateTotals(spendData);
@@ -73,11 +86,26 @@ export default function AdSpendTable() {
             {dataWithTotals.map(row => (
               <TableRow key={row.channel}>
                 <TableCell className="font-medium">{row.channel}</TableCell>
-                <TableCell className="text-right">{formatCurrency(row.tofSandbox)}</TableCell>
-                <TableCell className="text-right">{formatCurrency(row.tofProduction)}</TableCell>
-                <TableCell className="text-right">{formatCurrency(row.mof)}</TableCell>
-                <TableCell className="text-right">{formatCurrency(row.bof)}</TableCell>
-                <TableCell className="text-right font-bold">{formatCurrency(row.total)}</TableCell>
+                <TableCell className="text-right flex items-center justify-end">
+                  <span>{formatCurrency(row.tofSandbox)}</span>
+                  <Sparkline data={row.sparklineData} />
+                </TableCell>
+                <TableCell className="text-right flex items-center justify-end">
+                  <span>{formatCurrency(row.tofProduction)}</span>
+                  <Sparkline data={row.sparklineData} />
+                </TableCell>
+                <TableCell className="text-right flex items-center justify-end">
+                  <span>{formatCurrency(row.mof)}</span>
+                  <Sparkline data={row.sparklineData} />
+                </TableCell>
+                <TableCell className="text-right flex items-center justify-end">
+                  <span>{formatCurrency(row.bof)}</span>
+                  <Sparkline data={row.sparklineData} />
+                </TableCell>
+                <TableCell className="text-right font-bold flex items-center justify-end">
+                  <span>{formatCurrency(row.total)}</span>
+                  <Sparkline data={row.sparklineData} />
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
