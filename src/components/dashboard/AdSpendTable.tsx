@@ -26,9 +26,16 @@ type SpendData = {
   mof: number;
   bof: number;
   sparklineData: number[];
+  roas: {
+    tofSandbox: number;
+    tofProduction: number;
+    mof: number;
+    bof: number;
+    total: number;
+  };
 };
 
-const initialSpendData: Omit<SpendData, 'sparklineData'>[] = [
+const initialSpendData: Omit<SpendData, 'sparklineData' | 'roas'>[] = [
   { channel: 'Meta', tofSandbox: 1000, tofProduction: 5000, mof: 2000, bof: 1500 },
   { channel: 'Google', tofSandbox: 1200, tofProduction: 6000, mof: 2500, bof: 1800 },
   { channel: 'TikTok', tofSandbox: 800, tofProduction: 4000, mof: 1500, bof: 1200 },
@@ -36,6 +43,14 @@ const initialSpendData: Omit<SpendData, 'sparklineData'>[] = [
 ];
 
 const generateSparklineData = () => Array.from({ length: 30 }, () => Math.random() * 1000);
+const generateRoasData = () => ({
+  tofSandbox: Math.random() * (2.5 - 1.5) + 1.5,
+  tofProduction: Math.random() * (2.5 - 1.5) + 1.5,
+  mof: Math.random() * (2.5 - 1.5) + 1.5,
+  bof: Math.random() * (2.5 - 1.5) + 1.5,
+  total: Math.random() * (2.5 - 1.5) + 1.5,
+});
+
 
 const calculateTotals = (data: SpendData[]) => {
   const columnTotals = {
@@ -65,6 +80,7 @@ export default function AdSpendTable() {
       initialSpendData.map(d => ({
         ...d,
         sparklineData: generateSparklineData(),
+        roas: generateRoasData(),
       }))
     );
   }, []);
@@ -90,6 +106,20 @@ export default function AdSpendTable() {
     return { ...row, total };
   });
 
+  const renderCellContent = (value: number, roas: number, columnTotal: number) => {
+    const percentage = columnTotal > 0 ? (value / columnTotal) * 100 : 0;
+    return (
+      <div className="flex flex-col">
+        <span className="font-medium">{formatCurrency(value)}</span>
+        <div className="text-muted-foreground text-xs">
+          <span>{roas.toFixed(1)}x</span>
+          <span className="ml-2">{percentage.toFixed(0)}%</span>
+        </div>
+      </div>
+    );
+  };
+
+
   return (
     <Card className="shadow-md hover:shadow-lg transition-shadow duration-300">
       <CardHeader>
@@ -113,31 +143,31 @@ export default function AdSpendTable() {
                 <TableCell className="font-medium">{row.channel}</TableCell>
                 <TableCell>
                   <div className="flex items-center">
-                    <span>{formatCurrency(row.tofSandbox)}</span>
+                    {renderCellContent(row.tofSandbox, row.roas.tofSandbox, totals.tofSandbox)}
                     <Sparkline data={row.sparklineData} />
                   </div>
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center">
-                    <span>{formatCurrency(row.tofProduction)}</span>
+                    {renderCellContent(row.tofProduction, row.roas.tofProduction, totals.tofProduction)}
                     <Sparkline data={row.sparklineData} />
                   </div>
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center">
-                    <span>{formatCurrency(row.mof)}</span>
+                    {renderCellContent(row.mof, row.roas.mof, totals.mof)}
                     <Sparkline data={row.sparklineData} />
                   </div>
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center">
-                    <span>{formatCurrency(row.bof)}</span>
+                    {renderCellContent(row.bof, row.roas.bof, totals.bof)}
                     <Sparkline data={row.sparklineData} />
                   </div>
                 </TableCell>
                 <TableCell className="font-bold">
                   <div className="flex items-center">
-                    <span>{formatCurrency(row.total)}</span>
+                    {renderCellContent(row.total, row.roas.total, totals.grandTotal)}
                     <Sparkline data={row.sparklineData} />
                   </div>
                 </TableCell>
