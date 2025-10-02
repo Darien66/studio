@@ -16,7 +16,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { formatCurrency, formatNumber } from '@/lib/utils';
-import { Sparklines, SparklinesLine } from 'react-sparklines';
 
 type Metric = {
   name: string;
@@ -25,10 +24,7 @@ type Metric = {
   lastMonth: number;
   ytd: number;
   format: 'currency' | 'number' | 'percent' | 'decimal';
-  sparklineData: number[];
 };
-
-const generateSparklineData = () => Array.from({ length: 30 }, () => Math.random() * 100);
 
 const metricsData: Metric[] = [
   {
@@ -38,7 +34,6 @@ const metricsData: Metric[] = [
     lastMonth: 50000,
     ytd: 150000,
     format: 'currency',
-    sparklineData: generateSparklineData(),
   },
   {
     name: 'AOV',
@@ -47,7 +42,6 @@ const metricsData: Metric[] = [
     lastMonth: 108,
     ytd: 110,
     format: 'currency',
-    sparklineData: generateSparklineData(),
   },
   {
     name: 'Spend',
@@ -56,7 +50,6 @@ const metricsData: Metric[] = [
     lastMonth: 29412,
     ytd: 75000,
     format: 'currency',
-    sparklineData: generateSparklineData(),
   },
   {
     name: 'ROAS',
@@ -65,7 +58,6 @@ const metricsData: Metric[] = [
     lastMonth: 1.7,
     ytd: 2,
     format: 'decimal',
-    sparklineData: generateSparklineData(),
   },
   {
     name: 'Repeat',
@@ -74,7 +66,6 @@ const metricsData: Metric[] = [
     lastMonth: 0.7,
     ytd: 0.72,
     format: 'percent',
-    sparklineData: generateSparklineData(),
   },
 ];
 
@@ -91,14 +82,6 @@ const formatValue = (value: number, format: Metric['format']) => {
       return formatNumber(value);
   }
 };
-
-const Sparkline = ({ data }: { data: number[] }) => (
-  <div className="w-24 h-8 ml-2">
-    <Sparklines data={data} width={100} height={32}>
-      <SparklinesLine color="hsl(var(--primary))" />
-    </Sparklines>
-  </div>
-);
 
 export default function MetricsTable() {
   return (
@@ -121,21 +104,17 @@ export default function MetricsTable() {
             {metricsData.map(metric => (
               <TableRow key={metric.name}>
                 <TableCell className="font-medium">{metric.name}</TableCell>
-                <TableCell className="text-right flex items-center justify-end">
-                  <span>{formatValue(metric.yesterday, metric.format)}</span>
-                  <Sparkline data={metric.sparklineData} />
+                <TableCell className="text-right">
+                  {formatValue(metric.yesterday, metric.format)}
                 </TableCell>
-                <TableCell className="text-right flex items-center justify-end">
-                  <span>{formatValue(metric.last7Days, metric.format)}</span>
-                  <Sparkline data={metric.sparklineData} />
+                <TableCell className="text-right">
+                  {formatValue(metric.last7Days, metric.format)}
                 </TableCell>
-                <TableCell className="text-right flex items-center justify-end">
-                  <span>{formatValue(metric.lastMonth, metric.format)}</span>
-                  <Sparkline data={metric.sparklineData} />
+                <TableCell className="text-right">
+                  {formatValue(metric.lastMonth, metric.format)}
                 </TableCell>
-                <TableCell className="text-right flex items-center justify-end">
-                  <span>{formatValue(metric.ytd, metric.format)}</span>
-                  <Sparkline data={metric.sparklineData} />
+                <TableCell className="text-right">
+                  {formatValue(metric.ytd, metric.format)}
                 </TableCell>
               </TableRow>
             ))}
