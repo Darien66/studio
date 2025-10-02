@@ -14,6 +14,13 @@ export function formatCurrency(amount: number) {
   }).format(amount);
 }
 
+export function formatNumber(amount: number) {
+  return new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 export function exportToCsv(filename: string, rows: object[]) {
   if (!rows || !rows.length) {
     return;

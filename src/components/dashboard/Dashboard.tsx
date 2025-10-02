@@ -11,6 +11,7 @@ import Header from '@/components/dashboard/Header';
 import StatCard from '@/components/dashboard/StatCard';
 import RevenueChart from '@/components/dashboard/RevenueChart';
 import ControlPanel from '@/components/dashboard/ControlPanel';
+import MetricsTable from '@/components/dashboard/MetricsTable';
 
 import { DollarSign, TrendingUp, CalendarDays, Zap } from 'lucide-react';
 
@@ -124,6 +125,7 @@ export default function Dashboard() {
               <StatCard title="12M D2C Y/Y Growth" value={stats.yoyGrowth} icon={TrendingUp} isPercentage />
             </div>
             <RevenueChart data={revenueData} visibleFields={visibleFields} />
+            <MetricsTable />
           </div>
           <div className="lg:col-span-1 xl:col-span-1">
             <ControlPanel
