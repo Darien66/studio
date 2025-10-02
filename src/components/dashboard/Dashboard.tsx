@@ -100,30 +100,12 @@ export default function Dashboard() {
     });
   };
 
-  const stats = useMemo(() => {
-    const latestData = revenueData[revenueData.length - 1];
-    const rolling12MonthTotal = revenueData.slice(-12).reduce((acc, cur) => acc + cur.d2cRevenue, 0);
-    const prevYear12MonthTotal = revenueData.slice(-24, -12).reduce((acc, cur) => acc + cur.d2cRevenue, 0);
-    const yoyGrowth = prevYear12MonthTotal > 0 ? ((rolling12MonthTotal - prevYear12MonthTotal) / prevYear12MonthTotal) * 100 : 0;
-
-    return {
-      rollingTotal: rolling12MonthTotal,
-      latestD2C: latestData.d2cRevenue,
-      yoyGrowth: yoyGrowth,
-    };
-  }, [revenueData]);
-
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 p-4 sm:p-6 md:p-8">
         <div className="grid gap-6 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
           <div className="lg:col-span-2 xl:col-span-3 space-y-6 md:space-y-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              <StatCard title="Rolling 12-Month Total" value={stats.rollingTotal} icon={DollarSign} isCurrency />
-              <StatCard title="Latest Month D2C Revenue" value={stats.latestD2C} icon={CalendarDays} isCurrency />
-              <StatCard title="12M D2C Y/Y Growth" value={stats.yoyGrowth} icon={TrendingUp} isPercentage />
-            </div>
             <MetricsTable />
             <RevenueChart data={revenueData} visibleFields={visibleFields} />
           </div>
