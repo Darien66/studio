@@ -49,7 +49,7 @@ const calculateTotals = (data: SpendData[]) => {
 };
 
 const Sparkline = ({ data }: { data: number[] }) => (
-  <div className="w-24 h-8 ml-2">
+  <div className="w-24 h-8 ml-4">
     <Sparklines data={data} width={100} height={32}>
       <SparklinesLine color="hsl(var(--primary))" />
     </Sparklines>
@@ -75,34 +75,34 @@ export default function AdSpendTable() {
           <TableHeader>
             <TableRow>
               <TableHead className="font-semibold text-foreground">Channel</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">TOF Sandbox</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">TOF Production</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">MOF</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">BOF</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">Total</TableHead>
+              <TableHead className="font-semibold text-foreground">TOF Sandbox</TableHead>
+              <TableHead className="font-semibold text-foreground">TOF Production</TableHead>
+              <TableHead className="font-semibold text-foreground">MOF</TableHead>
+              <TableHead className="font-semibold text-foreground">BOF</TableHead>
+              <TableHead className="font-semibold text-foreground">Total</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {dataWithTotals.map(row => (
               <TableRow key={row.channel}>
                 <TableCell className="font-medium">{row.channel}</TableCell>
-                <TableCell className="text-right flex items-center justify-end">
+                <TableCell className="flex items-center">
                   <span>{formatCurrency(row.tofSandbox)}</span>
                   <Sparkline data={row.sparklineData} />
                 </TableCell>
-                <TableCell className="text-right flex items-center justify-end">
+                <TableCell className="flex items-center">
                   <span>{formatCurrency(row.tofProduction)}</span>
                   <Sparkline data={row.sparklineData} />
                 </TableCell>
-                <TableCell className="text-right flex items-center justify-end">
+                <TableCell className="flex items-center">
                   <span>{formatCurrency(row.mof)}</span>
                   <Sparkline data={row.sparklineData} />
                 </TableCell>
-                <TableCell className="text-right flex items-center justify-end">
+                <TableCell className="flex items-center">
                   <span>{formatCurrency(row.bof)}</span>
                   <Sparkline data={row.sparklineData} />
                 </TableCell>
-                <TableCell className="text-right font-bold flex items-center justify-end">
+                <TableCell className="font-bold flex items-center">
                   <span>{formatCurrency(row.total)}</span>
                   <Sparkline data={row.sparklineData} />
                 </TableCell>
@@ -112,11 +112,11 @@ export default function AdSpendTable() {
           <TableFooter>
             <TableRow className="bg-muted/50 hover:bg-muted">
               <TableHead className="font-semibold text-foreground">Total</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">{formatCurrency(totals.tofSandbox)}</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">{formatCurrency(totals.tofProduction)}</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">{formatCurrency(totals.mof)}</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">{formatCurrency(totals.bof)}</TableHead>
-              <TableHead className="text-right font-semibold text-foreground">{formatCurrency(totals.grandTotal)}</TableHead>
+              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.tofSandbox)}</TableHead>
+              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.tofProduction)}</TableHead>
+              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.mof)}</TableHead>
+              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.bof)}</TableHead>
+              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.grandTotal)}</TableHead>
             </TableRow>
           </TableFooter>
         </Table>
