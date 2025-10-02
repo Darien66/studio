@@ -51,7 +51,6 @@ const generateRoasData = () => ({
   total: Math.random() * (2.5 - 1.5) + 1.5,
 });
 
-
 const calculateTotals = (data: SpendData[]) => {
   const columnTotals = {
     tofSandbox: data.reduce((acc, cur) => acc + cur.tofSandbox, 0),
@@ -60,8 +59,18 @@ const calculateTotals = (data: SpendData[]) => {
     bof: data.reduce((acc, cur) => acc + cur.bof, 0),
   };
   const grandTotal = Object.values(columnTotals).reduce((acc, cur) => acc + cur, 0);
-  return { ...columnTotals, grandTotal };
+
+  const roasTotals = {
+    tofSandbox: data.reduce((acc, cur) => acc + cur.roas.tofSandbox, 0) / data.length,
+    tofProduction: data.reduce((acc, cur) => acc + cur.roas.tofProduction, 0) / data.length,
+    mof: data.reduce((acc, cur) => acc + cur.roas.mof, 0) / data.length,
+    bof: data.reduce((acc, cur) => acc + cur.roas.bof, 0) / data.length,
+    grandTotal: data.reduce((acc, cur) => acc + cur.roas.total, 0) / data.length,
+  }
+
+  return { ...columnTotals, grandTotal, roasTotals };
 };
+
 
 const Sparkline = ({ data }: { data: number[] }) => (
   <div className="w-24 h-8 ml-4">
@@ -85,7 +94,6 @@ export default function AdSpendTable() {
     );
   }, []);
 
-
   if (!spendData.length) {
     return (
       <Card className="shadow-md hover:shadow-lg transition-shadow duration-300">
@@ -96,7 +104,7 @@ export default function AdSpendTable() {
           <div>Loading...</div>
         </CardContent>
       </Card>
-    )
+    );
   }
   
   const totals = calculateTotals(spendData);
@@ -118,7 +126,18 @@ export default function AdSpendTable() {
       </div>
     );
   };
-
+  
+  const renderFooterCellContent = (value: number, roas: number) => {
+    return (
+      <div className="flex flex-col">
+        <span className="font-semibold">{formatCurrency(value)}</span>
+        <div className="text-muted-foreground text-xs">
+          <span>{roas.toFixed(1)}x</span>
+          <span className="ml-2">100%</span>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <Card className="shadow-md hover:shadow-lg transition-shadow duration-300">
@@ -177,11 +196,21 @@ export default function AdSpendTable() {
           <TableFooter>
             <TableRow className="bg-muted/50 hover:bg-muted">
               <TableHead className="font-semibold text-foreground">Total</TableHead>
-              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.tofSandbox)}</TableHead>
-              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.tofProduction)}</TableHead>
-              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.mof)}</TableHead>
-              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.bof)}</TableHead>
-              <TableHead className="font-semibold text-foreground">{formatCurrency(totals.grandTotal)}</TableHead>
+              <TableHead>
+                {renderFooterCellContent(totals.tofSandbox, totals.roasTotals.tofSandbox)}
+              </TableHead>
+              <TableHead>
+                {renderFooterCellContent(totals.tofProduction, totals.roasTotals.tofProduction)}
+              </TableHead>
+              <TableHead>
+                {renderFooterCellContent(totals.mof, totals.roasTotals.mof)}
+              </TableHead>
+              <TableHead>
+                {renderFooterCellContent(totals.bof, totals.roasTotals.bof)}
+              </TableHead>
+              <TableHead>
+                {renderFooterCellContent(totals.grandTotal, totals.roasTotals.grandTotal)}
+              </TableHead>
             </TableRow>
           </TableFooter>
         </Table>
