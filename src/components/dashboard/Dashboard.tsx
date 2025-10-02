@@ -124,8 +124,8 @@ export default function Dashboard() {
               <StatCard title="Latest Month D2C Revenue" value={stats.latestD2C} icon={CalendarDays} isCurrency />
               <StatCard title="12M D2C Y/Y Growth" value={stats.yoyGrowth} icon={TrendingUp} isPercentage />
             </div>
-            <RevenueChart data={revenueData} visibleFields={visibleFields} />
             <MetricsTable />
+            <RevenueChart data={revenueData} visibleFields={visibleFields} />
           </div>
           <div className="lg:col-span-1 xl:col-span-1">
             <ControlPanel
