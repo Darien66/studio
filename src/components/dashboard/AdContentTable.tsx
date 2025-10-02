@@ -26,6 +26,7 @@ type AdContentData = {
   bid?: number;
   adSetBudget: string;
   directWebsitePurchases?: number;
+  totalRevenue?: number;
   amountSpent: number;
   purchaseROAS?: number;
   cpm: number;
@@ -43,6 +44,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Premium Spirits Enthusiasts_A30-60_Geos',
         adSetBudget: 'Using campaign budget',
         directWebsitePurchases: 35.83,
+        totalRevenue: 260.0,
         amountSpent: 15.83,
         purchaseROAS: 16.428244,
         cpm: 16.428244,
@@ -56,6 +58,7 @@ const adContentData: AdContentData[] = [
         campaignName: '2025_Q3_M&G_Prospect',
         adSetName: 'Affluent Holiday Gifters_A25-60_Geos',
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 0.99,
         cpm: 22.5,
         impressions: 44,
@@ -69,6 +72,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Drinking Occasion Interests_A25-60_Geos',
         adSetBudget: 'Using campaign budget',
         directWebsitePurchases: 202.19,
+        totalRevenue: 202.19,
         amountSpent: 31.25,
         purchaseROAS: 6.47008,
         cpm: 15.609391,
@@ -84,6 +88,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Whiskey Interests_Geos',
         bid: 50,
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 297.59,
         purchaseROAS: 0,
         cpm: 4.657704,
@@ -99,6 +104,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Emerging Spirits Explorers_A25-35_Geos',
         adSetBudget: 'Using campaign budget',
         directWebsitePurchases: 202.19,
+        totalRevenue: 202.19,
         amountSpent: 365.66,
         purchaseROAS: 0.552945359,
         cpm: 0,
@@ -112,6 +118,7 @@ const adContentData: AdContentData[] = [
         campaignName: '2025_Q3_M&G_Prospect',
         adSetName: 'Drinking Occasion Interests_A25-60_Geos',
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 14.93,
         cpm: 15.882979,
         impressions: 940,
@@ -124,6 +131,7 @@ const adContentData: AdContentData[] = [
         campaignName: '2025_Q3_M&G_Prospect',
         adSetName: 'Premium Spirits Enthusiasts_A30-60_Geos',
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 0.34,
         cpm: 9.189189,
         impressions: 37,
@@ -137,6 +145,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Affluent Holiday Gifters_A25-60_Geos',
         adSetBudget: 'Using campaign budget',
         impressions: 1,
+        totalRevenue: 0,
         amountSpent: 0,
         cpm: 0,
         addsToCart: 0,
@@ -149,6 +158,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Whiskey Interests_Geos',
         bid: 50,
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 35.81,
         cpm: 2.483356,
         costPerResult: 0.18458763,
@@ -163,6 +173,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Emerging Spirits Explorers_A25-35_Geos',
         adSetBudget: 'Using campaign budget',
         directWebsitePurchases: 0,
+        totalRevenue: 0,
         amountSpent: 51.08,
         purchaseROAS: 0,
         cpm: 0,
@@ -176,6 +187,7 @@ const adContentData: AdContentData[] = [
         campaignName: '2025_Q3_M&G_Prospect',
         adSetName: 'Premium Spirits Enthusiasts_A30-60_Geos',
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 0.19,
         cpm: 11.875,
         impressions: 16,
@@ -188,6 +200,7 @@ const adContentData: AdContentData[] = [
         campaignName: '2025_Q3_M&G_Prospect',
         adSetName: 'Affluent Holiday Gifters_A25-60_Geos',
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 0,
         cpm: 0,
         impressions: 0,
@@ -200,6 +213,7 @@ const adContentData: AdContentData[] = [
         campaignName: '2025_Q3_M&G_Prospect',
         adSetName: 'Drinking Occasion Interests_A25-60_Geos',
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 11.55,
         cpm: 18.36248,
         impressions: 629,
@@ -213,6 +227,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Whiskey Interests_Geos',
         bid: 50,
         adSetBudget: 'Using campaign budget',
+        totalRevenue: 0,
         amountSpent: 8.14,
         cpm: 1.938095,
         costPerResult: 0.17319149,
@@ -227,6 +242,7 @@ const adContentData: AdContentData[] = [
         adSetName: 'Emerging Spirits Explorers_A25-35_Geos',
         adSetBudget: 'Using campaign budget',
         directWebsitePurchases: 0,
+        totalRevenue: 0,
         amountSpent: 19.88,
         purchaseROAS: 0,
         cpm: 0,
@@ -252,6 +268,7 @@ export default function AdContentTable() {
               <TableHead>Ad set name</TableHead>
               <TableHead>Bid</TableHead>
               <TableHead>Ad set budget</TableHead>
+              <TableHead className="text-right">Total Revenue</TableHead>
               <TableHead className="text-right">Amount spent (USD)</TableHead>
               <TableHead className="text-right">Purchase ROAS</TableHead>
               <TableHead className="text-right">CPM</TableHead>
@@ -273,6 +290,7 @@ export default function AdContentTable() {
                 <TableCell>{ad.adSetName}</TableCell>
                 <TableCell>{ad.bid ? ad.bid : '-'}</TableCell>
                 <TableCell>{ad.adSetBudget}</TableCell>
+                <TableCell className="text-right">{ad.totalRevenue ? formatCurrency(ad.totalRevenue) : '-'}</TableCell>
                 <TableCell className="text-right">{formatCurrency(ad.amountSpent)}</TableCell>
                 <TableCell className="text-right">{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</TableCell>
                 <TableCell className="text-right">{formatCurrency(ad.cpm)}</TableCell>
