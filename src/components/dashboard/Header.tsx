@@ -8,7 +8,7 @@ export default function Header() {
            <AreaChart className="w-6 h-6" />
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-foreground font-headline">
-          Revenue Insights Dashboard
+          DTC Performance Dashboard
         </h1>
       </div>
     </header>
