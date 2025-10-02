@@ -86,25 +86,35 @@ export default function AdSpendTable() {
             {dataWithTotals.map(row => (
               <TableRow key={row.channel}>
                 <TableCell className="font-medium">{row.channel}</TableCell>
-                <TableCell className="flex items-center">
-                  <span>{formatCurrency(row.tofSandbox)}</span>
-                  <Sparkline data={row.sparklineData} />
+                <TableCell>
+                  <div className="flex items-center">
+                    <span>{formatCurrency(row.tofSandbox)}</span>
+                    <Sparkline data={row.sparklineData} />
+                  </div>
                 </TableCell>
-                <TableCell className="flex items-center">
-                  <span>{formatCurrency(row.tofProduction)}</span>
-                  <Sparkline data={row.sparklineData} />
+                <TableCell>
+                  <div className="flex items-center">
+                    <span>{formatCurrency(row.tofProduction)}</span>
+                    <Sparkline data={row.sparklineData} />
+                  </div>
                 </TableCell>
-                <TableCell className="flex items-center">
-                  <span>{formatCurrency(row.mof)}</span>
-                  <Sparkline data={row.sparklineData} />
+                <TableCell>
+                  <div className="flex items-center">
+                    <span>{formatCurrency(row.mof)}</span>
+                    <Sparkline data={row.sparklineData} />
+                  </div>
                 </TableCell>
-                <TableCell className="flex items-center">
-                  <span>{formatCurrency(row.bof)}</span>
-                  <Sparkline data={row.sparklineData} />
+                <TableCell>
+                  <div className="flex items-center">
+                    <span>{formatCurrency(row.bof)}</span>
+                    <Sparkline data={row.sparklineData} />
+                  </div>
                 </TableCell>
-                <TableCell className="font-bold flex items-center">
-                  <span>{formatCurrency(row.total)}</span>
-                  <Sparkline data={row.sparklineData} />
+                <TableCell className="font-bold">
+                  <div className="flex items-center">
+                    <span>{formatCurrency(row.total)}</span>
+                    <Sparkline data={row.sparklineData} />
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
