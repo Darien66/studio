@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -28,14 +28,14 @@ type SpendData = {
   sparklineData: number[];
 };
 
-const generateSparklineData = () => Array.from({ length: 30 }, () => Math.random() * 1000);
-
-const spendData: SpendData[] = [
-  { channel: 'Meta', tofSandbox: 1000, tofProduction: 5000, mof: 2000, bof: 1500, sparklineData: generateSparklineData() },
-  { channel: 'Google', tofSandbox: 1200, tofProduction: 6000, mof: 2500, bof: 1800, sparklineData: generateSparklineData() },
-  { channel: 'TikTok', tofSandbox: 800, tofProduction: 4000, mof: 1500, bof: 1200, sparklineData: generateSparklineData() },
-  { channel: 'Other', tofSandbox: 500, tofProduction: 2000, mof: 1000, bof: 800, sparklineData: generateSparklineData() },
+const initialSpendData: Omit<SpendData, 'sparklineData'>[] = [
+  { channel: 'Meta', tofSandbox: 1000, tofProduction: 5000, mof: 2000, bof: 1500 },
+  { channel: 'Google', tofSandbox: 1200, tofProduction: 6000, mof: 2500, bof: 1800 },
+  { channel: 'TikTok', tofSandbox: 800, tofProduction: 4000, mof: 1500, bof: 1200 },
+  { channel: 'Other', tofSandbox: 500, tofProduction: 2000, mof: 1000, bof: 800 },
 ];
+
+const generateSparklineData = () => Array.from({ length: 30 }, () => Math.random() * 1000);
 
 const calculateTotals = (data: SpendData[]) => {
   const columnTotals = {
@@ -58,6 +58,31 @@ const Sparkline = ({ data }: { data: number[] }) => (
 
 
 export default function AdSpendTable() {
+  const [spendData, setSpendData] = useState<SpendData[]>([]);
+
+  useEffect(() => {
+    setSpendData(
+      initialSpendData.map(d => ({
+        ...d,
+        sparklineData: generateSparklineData(),
+      }))
+    );
+  }, []);
+
+
+  if (!spendData.length) {
+    return (
+      <Card className="shadow-md hover:shadow-lg transition-shadow duration-300">
+        <CardHeader>
+          <CardTitle>Ad Spend</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div>Loading...</div>
+        </CardContent>
+      </Card>
+    )
+  }
+  
   const totals = calculateTotals(spendData);
 
   const dataWithTotals = spendData.map(row => {
