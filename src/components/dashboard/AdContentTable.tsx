@@ -357,13 +357,13 @@ export default function AdContentTable() {
                 <TableCell className="text-right">{ad.totalRevenue ? formatCurrency(ad.totalRevenue) : '-'}</TableCell>
                 <TableCell className="text-right">{formatCurrency(ad.amountSpent)}</TableCell>
                 <TableCell className="text-right">
-                    <div className="flex flex-col items-end">
+                    <div className="flex flex-col items-center">
                         <span>{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</span>
                         <Sparkline data={ad.sparklineData} />
                     </div>
                 </TableCell>
                 <TableCell className="text-right">
-                    <div className="flex flex-col items-end">
+                    <div className="flex flex-col items-center">
                         <span>{formatCurrency(ad.cpm)}</span>
                         <Sparkline data={ad.sparklineData} />
                     </div>
