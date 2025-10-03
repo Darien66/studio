@@ -384,7 +384,7 @@ export default function AdContentTable() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Ad name</TableHead>
+              <TableHead className="w-[250px]">Ad name</TableHead>
               <TableHead>Ad delivery</TableHead>
               <TableHead>Campaign name</TableHead>
               <TableHead>Ad set name</TableHead>
