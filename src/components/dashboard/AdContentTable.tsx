@@ -303,7 +303,7 @@ type AdContentDataWithSparkline = AdContentData & { sparklineData: number[] };
 const generateSparklineData = () => Array.from({ length: 30 }, () => Math.random() * 100);
 
 const Sparkline = ({ data }: { data: number[] }) => (
-  <div className="w-24 h-8 mt-1">
+  <div className="w-24 h-8 mt-1 mx-auto">
     <Sparklines data={data} width={100} height={32}>
       <SparklinesLine color="hsl(var(--primary))" />
     </Sparklines>
@@ -390,8 +390,8 @@ export default function AdContentTable() {
               <TableHead>Ad set name</TableHead>
               <TableHead className="text-right">Total Revenue</TableHead>
               <TableHead className="text-right">Amount spent (USD)</TableHead>
-              <TableHead className="text-right">Purchase ROAS</TableHead>
-              <TableHead className="text-right">CPM</TableHead>
+              <TableHead className="text-center">Purchase ROAS</TableHead>
+              <TableHead className="text-center">CPM</TableHead>
               <TableHead className="text-right">Impressions/Reach/Clicks</TableHead>
               <TableHead className="text-right">Orders/Add to Cart/Checkouts</TableHead>
               <TableHead>Budget</TableHead>
@@ -413,14 +413,14 @@ export default function AdContentTable() {
                             <TableCell>{ad.adSetName}</TableCell>
                             <TableCell className="text-right">{ad.totalRevenue ? formatCurrency(ad.totalRevenue) : '-'}</TableCell>
                             <TableCell className="text-right">{formatCurrency(ad.amountSpent)}</TableCell>
-                            <TableCell className="text-right">
-                                <div className="flex flex-col items-end">
+                            <TableCell className="text-center">
+                                <div>
                                     <span>{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</span>
                                     <Sparkline data={ad.sparklineData} />
                                 </div>
                             </TableCell>
-                            <TableCell className="text-right">
-                                <div className="flex flex-col items-end">
+                            <TableCell className="text-center">
+                                <div>
                                     <span>{formatCurrency(ad.cpm)}</span>
                                     <Sparkline data={ad.sparklineData} />
                                 </div>
@@ -443,14 +443,14 @@ export default function AdContentTable() {
                         <TableCell></TableCell>
                         <TableCell className="text-right">{formatCurrency(group.total.totalRevenue)}</TableCell>
                         <TableCell className="text-right">{formatCurrency(group.total.amountSpent)}</TableCell>
-                        <TableCell className="text-right">
-                            <div className="flex flex-col items-end">
+                        <TableCell className="text-center">
+                            <div>
                                 <span>{group.total.purchaseROAS.toFixed(2)}x</span>
                                 <Sparkline data={group.total.sparklineData} />
                             </div>
                         </TableCell>
-                        <TableCell className="text-right">
-                            <div className="flex flex-col items-end">
+                        <TableCell className="text-center">
+                            <div>
                                 <span>{formatCurrency(group.total.cpm)}</span>
                                 <Sparkline data={group.total.sparklineData} />
                             </div>
