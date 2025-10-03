@@ -384,7 +384,7 @@ export default function AdContentTable() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[350px]">Ad name</TableHead>
+              <TableHead className="w-[400px]">Ad name</TableHead>
               <TableHead>Campaign name</TableHead>
               <TableHead>Ad set name</TableHead>
               <TableHead className="text-right">Total Revenue</TableHead>
@@ -402,7 +402,7 @@ export default function AdContentTable() {
                     {group.rows.map((ad, index) => (
                         <TableRow key={index}>
                             <TableCell>
-                                <div>{ad.adName}</div>
+                                <div className="whitespace-nowrap">{ad.adName}</div>
                                 <Badge variant={ad.adDelivery === 'active' ? 'default' : 'secondary'}>
                                     {ad.adDelivery}
                                 </Badge>
@@ -433,7 +433,9 @@ export default function AdContentTable() {
                         </TableRow>
                     ))}
                     <TableRow className="font-bold bg-muted/50">
-                        <TableCell>Total for {adName}</TableCell>
+                        <TableCell>
+                            <div className="whitespace-nowrap">Total for {adName}</div>
+                        </TableCell>
                         <TableCell></TableCell>
                         <TableCell></TableCell>
                         <TableCell className="text-right">{formatCurrency(group.total.totalRevenue)}</TableCell>
