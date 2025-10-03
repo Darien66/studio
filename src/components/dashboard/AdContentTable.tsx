@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -17,13 +17,13 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { formatCurrency, formatNumber } from '@/lib/utils';
+import { Sparklines, SparklinesLine } from 'react-sparklines';
 
 type AdContentData = {
   adName: string;
   adDelivery: 'active' | 'inactive';
   campaignName: string;
   adSetName: string;
-  bid?: number;
   adSetBudget: string;
   directWebsitePurchases?: number;
   totalRevenue?: number;
@@ -39,7 +39,7 @@ type AdContentData = {
   checkoutsInitiated: number;
 };
 
-const adContentData: AdContentData[] = [
+const initialAdContentData: AdContentData[] = [
     {
         adName: 'Duo Bundle - Static - Holding Bottles',
         adDelivery: 'active',
@@ -98,7 +98,6 @@ const adContentData: AdContentData[] = [
         adDelivery: 'active',
         campaignName: '2025_Q3_M&G_Traffic_TC',
         adSetName: 'Whiskey Interests_Geos',
-        bid: 50,
         adSetBudget: 'Using campaign budget',
         totalRevenue: 0,
         amountSpent: 297.59,
@@ -183,7 +182,6 @@ const adContentData: AdContentData[] = [
         adDelivery: 'active',
         campaignName: '2025_Q3_M&G_Traffic_TC',
         adSetName: 'Whiskey Interests_Geos',
-        bid: 50,
         adSetBudget: 'Using campaign budget',
         totalRevenue: 0,
         amountSpent: 35.81,
@@ -267,7 +265,6 @@ const adContentData: AdContentData[] = [
         adDelivery: 'active',
         campaignName: '2025_Q3_M&G_Traffic_TC',
         adSetName: 'Whiskey Interests_Geos',
-        bid: 50,
         adSetBudget: 'Using campaign budget',
         totalRevenue: 0,
         amountSpent: 8.14,
@@ -300,7 +297,30 @@ const adContentData: AdContentData[] = [
     },
 ];
 
+type AdContentDataWithSparkline = AdContentData & { sparklineData: number[] };
+
+const generateSparklineData = () => Array.from({ length: 30 }, () => Math.random() * 100);
+
+const Sparkline = ({ data }: { data: number[] }) => (
+  <div className="w-24 h-8 ml-4">
+    <Sparklines data={data} width={100} height={32}>
+      <SparklinesLine color="hsl(var(--primary))" />
+    </Sparklines>
+  </div>
+);
+
 export default function AdContentTable() {
+  const [adContentData, setAdContentData] = useState<AdContentDataWithSparkline[]>([]);
+
+  useEffect(() => {
+    setAdContentData(
+      initialAdContentData.map(d => ({
+        ...d,
+        sparklineData: generateSparklineData(),
+      }))
+    );
+  }, []);
+  
   return (
     <Card className="shadow-md hover:shadow-lg transition-shadow duration-300">
       <CardHeader>
@@ -336,8 +356,18 @@ export default function AdContentTable() {
                 <TableCell>{ad.adSetName}</TableCell>
                 <TableCell className="text-right">{ad.totalRevenue ? formatCurrency(ad.totalRevenue) : '-'}</TableCell>
                 <TableCell className="text-right">{formatCurrency(ad.amountSpent)}</TableCell>
-                <TableCell className="text-right">{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</TableCell>
-                <TableCell className="text-right">{formatCurrency(ad.cpm)}</TableCell>
+                <TableCell className="text-right">
+                    <div className="flex items-center justify-end">
+                        <span>{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</span>
+                        <Sparkline data={ad.sparklineData} />
+                    </div>
+                </TableCell>
+                <TableCell className="text-right">
+                    <div className="flex items-center justify-end">
+                        <span>{formatCurrency(ad.cpm)}</span>
+                        <Sparkline data={ad.sparklineData} />
+                    </div>
+                </TableCell>
                 <TableCell className="text-right">
                     {formatNumber(ad.impressions)} / {formatNumber(ad.reach)} / {formatNumber(ad.clicks)}
                 </TableCell>
