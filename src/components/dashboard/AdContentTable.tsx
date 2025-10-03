@@ -310,16 +310,63 @@ const Sparkline = ({ data }: { data: number[] }) => (
   </div>
 );
 
+type GroupedData = {
+  [key: string]: {
+    rows: AdContentDataWithSparkline[];
+    total: any;
+  };
+};
+
+
 export default function AdContentTable() {
-  const [adContentData, setAdContentData] = useState<AdContentDataWithSparkline[]>([]);
+  const [adContentData, setAdContentData] = useState<GroupedData>({});
 
   useEffect(() => {
-    setAdContentData(
-      initialAdContentData.map(d => ({
+    const dataWithSparkline = initialAdContentData.map(d => ({
         ...d,
         sparklineData: generateSparklineData(),
-      }))
-    );
+    }));
+
+    const groupedData = dataWithSparkline.reduce<GroupedData>((acc, ad) => {
+        if (!acc[ad.adName]) {
+            acc[ad.adName] = {
+                rows: [],
+                total: {
+                    totalRevenue: 0,
+                    amountSpent: 0,
+                    impressions: 0,
+                    reach: 0,
+                    clicks: 0,
+                    orders: 0,
+                    addsToCart: 0,
+                    checkoutsInitiated: 0,
+                    sparklineData: generateSparklineData(),
+                },
+            };
+        }
+        acc[ad.adName].rows.push(ad);
+
+        acc[ad.adName].total.totalRevenue += ad.totalRevenue ?? 0;
+        acc[ad.adName].total.amountSpent += ad.amountSpent;
+        acc[ad.adName].total.impressions += ad.impressions;
+        acc[ad.adName].total.reach += ad.reach;
+        acc[ad.adName].total.clicks += ad.clicks;
+        acc[ad.adName].total.orders += ad.orders;
+        acc[ad.adName].total.addsToCart += ad.addsToCart;
+        acc[ad.adName].total.checkoutsInitiated += ad.checkoutsInitiated;
+        
+        return acc;
+    }, {});
+    
+    Object.keys(groupedData).forEach(key => {
+        const group = groupedData[key];
+        const totalSpent = group.total.amountSpent;
+        const totalRevenue = group.total.totalRevenue;
+        group.total.purchaseROAS = totalSpent > 0 ? totalRevenue / totalSpent : 0;
+        group.total.cpm = group.total.impressions > 0 ? (totalSpent / group.total.impressions) * 1000 : 0;
+    });
+
+    setAdContentData(groupedData);
   }, []);
   
   return (
@@ -351,38 +398,69 @@ export default function AdContentTable() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {adContentData.map((ad, index) => (
-              <TableRow key={index}>
-                <TableCell>{ad.adName}</TableCell>
-                <TableCell>
-                  <Badge variant={ad.adDelivery === 'active' ? 'default' : 'secondary'}>
-                    {ad.adDelivery}
-                  </Badge>
-                </TableCell>
-                <TableCell>{ad.campaignName}</TableCell>
-                <TableCell>{ad.adSetName}</TableCell>
-                <TableCell className="text-right">{ad.totalRevenue ? formatCurrency(ad.totalRevenue) : '-'}</TableCell>
-                <TableCell className="text-right">{formatCurrency(ad.amountSpent)}</TableCell>
-                <TableCell className="text-right">
-                    <div className="flex flex-col items-center">
-                        <span>{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</span>
-                        <Sparkline data={ad.sparklineData} />
-                    </div>
-                </TableCell>
-                <TableCell className="text-right">
-                    <div className="flex flex-col items-center">
-                        <span>{formatCurrency(ad.cpm)}</span>
-                        <Sparkline data={ad.sparklineData} />
-                    </div>
-                </TableCell>
-                <TableCell className="text-right">
-                    {formatNumber(ad.impressions)} / {formatNumber(ad.reach)} / {formatNumber(ad.clicks)}
-                </TableCell>
-                <TableCell className="text-right">
-                    {formatNumber(ad.orders)} / {formatNumber(ad.addsToCart)} / {formatNumber(ad.checkoutsInitiated)}
-                </TableCell>
-                <TableCell>{ad.adSetBudget}</TableCell>
-              </TableRow>
+            {Object.entries(adContentData).map(([adName, group]) => (
+                <React.Fragment key={adName}>
+                    {group.rows.map((ad, index) => (
+                        <TableRow key={index}>
+                            <TableCell>{ad.adName}</TableCell>
+                            <TableCell>
+                            <Badge variant={ad.adDelivery === 'active' ? 'default' : 'secondary'}>
+                                {ad.adDelivery}
+                            </Badge>
+                            </TableCell>
+                            <TableCell>{ad.campaignName}</TableCell>
+                            <TableCell>{ad.adSetName}</TableCell>
+                            <TableCell className="text-right">{ad.totalRevenue ? formatCurrency(ad.totalRevenue) : '-'}</TableCell>
+                            <TableCell className="text-right">{formatCurrency(ad.amountSpent)}</TableCell>
+                            <TableCell className="text-right">
+                                <div className="flex flex-col items-center">
+                                    <span>{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</span>
+                                    <Sparkline data={ad.sparklineData} />
+                                </div>
+                            </TableCell>
+                            <TableCell className="text-right">
+                                <div className="flex flex-col items-center">
+                                    <span>{formatCurrency(ad.cpm)}</span>
+                                    <Sparkline data={ad.sparklineData} />
+                                </div>
+                            </TableCell>
+                            <TableCell className="text-right">
+                                {formatNumber(ad.impressions)} / {formatNumber(ad.reach)} / {formatNumber(ad.clicks)}
+                            </TableCell>
+                            <TableCell className="text-right">
+                                {formatNumber(ad.orders)} / {formatNumber(ad.addsToCart)} / {formatNumber(ad.checkoutsInitiated)}
+                            </TableCell>
+                            <TableCell>{ad.adSetBudget}</TableCell>
+                        </TableRow>
+                    ))}
+                    <TableRow className="font-bold bg-muted/50">
+                        <TableCell>Total for {adName}</TableCell>
+                        <TableCell></TableCell>
+                        <TableCell></TableCell>
+                        <TableCell></TableCell>
+                        <TableCell className="text-right">{formatCurrency(group.total.totalRevenue)}</TableCell>
+                        <TableCell className="text-right">{formatCurrency(group.total.amountSpent)}</TableCell>
+                        <TableCell className="text-right">
+                            <div className="flex flex-col items-center">
+                                <span>{group.total.purchaseROAS.toFixed(2)}x</span>
+                                <Sparkline data={group.total.sparklineData} />
+                            </div>
+                        </TableCell>
+                        <TableCell className="text-right">
+                            <div className="flex flex-col items-center">
+                                <span>{formatCurrency(group.total.cpm)}</span>
+                                <Sparkline data={group.total.sparklineData} />
+                            </div>
+                        </TableCell>
+                        <TableCell className="text-right">
+                            {formatNumber(group.total.impressions)} / {formatNumber(group.total.reach)} / {formatNumber(group.total.clicks)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                            {formatNumber(group.total.orders)} / {formatNumber(group.total.addsToCart)} / {formatNumber(group.total.checkoutsInitiated)}
+                        </TableCell>
+                        <TableCell></TableCell>
+                    </TableRow>
+                </React.Fragment>
             ))}
           </TableBody>
         </Table>
