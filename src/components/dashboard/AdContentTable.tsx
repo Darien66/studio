@@ -385,6 +385,7 @@ export default function AdContentTable() {
           <TableHeader>
             <TableRow>
               <TableHead className="w-[400px]">Ad name</TableHead>
+              <TableHead>Preview</TableHead>
               <TableHead>Campaign name</TableHead>
               <TableHead>Ad set name</TableHead>
               <TableHead className="text-right">Total Revenue</TableHead>
@@ -407,6 +408,7 @@ export default function AdContentTable() {
                                     {ad.adDelivery}
                                 </Badge>
                             </TableCell>
+                            <TableCell></TableCell>
                             <TableCell>{ad.campaignName}</TableCell>
                             <TableCell>{ad.adSetName}</TableCell>
                             <TableCell className="text-right">{ad.totalRevenue ? formatCurrency(ad.totalRevenue) : '-'}</TableCell>
@@ -436,6 +438,7 @@ export default function AdContentTable() {
                         <TableCell>
                             <div className="whitespace-nowrap">Total for {adName}</div>
                         </TableCell>
+                        <TableCell></TableCell>
                         <TableCell></TableCell>
                         <TableCell></TableCell>
                         <TableCell className="text-right">{formatCurrency(group.total.totalRevenue)}</TableCell>
