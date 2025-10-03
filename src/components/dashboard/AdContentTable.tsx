@@ -314,14 +314,13 @@ export default function AdContentTable() {
               <TableHead>Ad delivery</TableHead>
               <TableHead>Campaign name</TableHead>
               <TableHead>Ad set name</TableHead>
-              <TableHead>Bid</TableHead>
-              <TableHead>Ad set budget</TableHead>
               <TableHead className="text-right">Total Revenue</TableHead>
               <TableHead className="text-right">Amount spent (USD)</TableHead>
               <TableHead className="text-right">Purchase ROAS</TableHead>
               <TableHead className="text-right">CPM</TableHead>
               <TableHead className="text-right">Impressions/Reach/Clicks</TableHead>
               <TableHead className="text-right">Orders/Add to Cart/Checkouts</TableHead>
+              <TableHead>Budget</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -335,8 +334,6 @@ export default function AdContentTable() {
                 </TableCell>
                 <TableCell>{ad.campaignName}</TableCell>
                 <TableCell>{ad.adSetName}</TableCell>
-                <TableCell>{ad.bid ? ad.bid : '-'}</TableCell>
-                <TableCell>{ad.adSetBudget}</TableCell>
                 <TableCell className="text-right">{ad.totalRevenue ? formatCurrency(ad.totalRevenue) : '-'}</TableCell>
                 <TableCell className="text-right">{formatCurrency(ad.amountSpent)}</TableCell>
                 <TableCell className="text-right">{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</TableCell>
@@ -347,6 +344,7 @@ export default function AdContentTable() {
                 <TableCell className="text-right">
                     {formatNumber(ad.orders)} / {formatNumber(ad.addsToCart)} / {formatNumber(ad.checkoutsInitiated)}
                 </TableCell>
+                <TableCell>{ad.adSetBudget}</TableCell>
               </TableRow>
             ))}
           </TableBody>
