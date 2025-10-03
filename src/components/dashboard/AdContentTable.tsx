@@ -16,6 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { formatCurrency, formatNumber } from '@/lib/utils';
 import { Sparklines, SparklinesLine } from 'react-sparklines';
 
@@ -324,7 +325,13 @@ export default function AdContentTable() {
   return (
     <Card className="shadow-md hover:shadow-lg transition-shadow duration-300">
       <CardHeader>
-        <CardTitle>Ad Content</CardTitle>
+        <div className="flex items-center justify-between">
+          <CardTitle>Ad Content</CardTitle>
+          <div className="flex space-x-2">
+            <Button variant="outline">7 day</Button>
+            <Button variant="outline">30 day</Button>
+          </div>
+        </div>
       </CardHeader>
       <CardContent>
         <Table>
