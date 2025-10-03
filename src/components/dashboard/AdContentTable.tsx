@@ -32,6 +32,9 @@ type AdContentData = {
   cpm: number;
   costPerResult?: number;
   impressions: number;
+  reach: number;
+  clicks: number;
+  orders: number;
   addsToCart: number;
   checkoutsInitiated: number;
 };
@@ -51,6 +54,9 @@ const adContentData: AdContentData[] = [
         impressions: 2181,
         addsToCart: 1,
         checkoutsInitiated: 1,
+        reach: 2000,
+        clicks: 150,
+        orders: 5,
     },
     {
         adName: 'Duo Bundle - Static - Holding Bottles',
@@ -64,6 +70,9 @@ const adContentData: AdContentData[] = [
         impressions: 44,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 40,
+        clicks: 2,
+        orders: 0,
     },
     {
         adName: 'Duo Bundle - Static - Holding Bottles',
@@ -80,6 +89,9 @@ const adContentData: AdContentData[] = [
         impressions: 2002,
         addsToCart: 2,
         checkoutsInitiated: 1,
+        reach: 1800,
+        clicks: 120,
+        orders: 4,
     },
     {
         adName: 'Duo Bundle - Static - Holding Bottles',
@@ -96,6 +108,9 @@ const adContentData: AdContentData[] = [
         impressions: 63892,
         addsToCart: 1,
         checkoutsInitiated: 0,
+        reach: 60000,
+        clicks: 3000,
+        orders: 0,
     },
     {
         adName: 'Duo Bundle - Static - Holding Bottles',
@@ -111,6 +126,9 @@ const adContentData: AdContentData[] = [
         impressions: 0,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 0,
+        clicks: 0,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Lineup',
@@ -124,6 +142,9 @@ const adContentData: AdContentData[] = [
         impressions: 940,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 900,
+        clicks: 50,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Lineup',
@@ -137,6 +158,9 @@ const adContentData: AdContentData[] = [
         impressions: 37,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 35,
+        clicks: 1,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Lineup',
@@ -150,6 +174,9 @@ const adContentData: AdContentData[] = [
         cpm: 0,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 1,
+        clicks: 0,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Lineup',
@@ -165,6 +192,9 @@ const adContentData: AdContentData[] = [
         impressions: 14420,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 14000,
+        clicks: 700,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Lineup',
@@ -180,6 +210,9 @@ const adContentData: AdContentData[] = [
         impressions: 0,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 0,
+        clicks: 0,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Silver Tray',
@@ -193,6 +226,9 @@ const adContentData: AdContentData[] = [
         impressions: 16,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 15,
+        clicks: 0,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Silver Tray',
@@ -206,6 +242,9 @@ const adContentData: AdContentData[] = [
         impressions: 0,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 0,
+        clicks: 0,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Silver Tray',
@@ -219,6 +258,9 @@ const adContentData: AdContentData[] = [
         impressions: 629,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 600,
+        clicks: 30,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Silver Tray',
@@ -234,6 +276,9 @@ const adContentData: AdContentData[] = [
         impressions: 4200,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 4000,
+        clicks: 200,
+        orders: 0,
     },
     {
         adName: 'General Brand - Static - Silver Tray',
@@ -249,6 +294,9 @@ const adContentData: AdContentData[] = [
         impressions: 0,
         addsToCart: 0,
         checkoutsInitiated: 0,
+        reach: 0,
+        clicks: 0,
+        orders: 0,
     },
 ];
 
@@ -272,9 +320,8 @@ export default function AdContentTable() {
               <TableHead className="text-right">Amount spent (USD)</TableHead>
               <TableHead className="text-right">Purchase ROAS</TableHead>
               <TableHead className="text-right">CPM</TableHead>
-              <TableHead className="text-right">Impressions</TableHead>
-              <TableHead className="text-right">Adds to cart</TableHead>
-              <TableHead className="text-right">Checkouts initiated</TableHead>
+              <TableHead className="text-right">Impressions/Reach/Clicks</TableHead>
+              <TableHead className="text-right">Orders/Add to Cart/Checkouts</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -294,9 +341,12 @@ export default function AdContentTable() {
                 <TableCell className="text-right">{formatCurrency(ad.amountSpent)}</TableCell>
                 <TableCell className="text-right">{ad.purchaseROAS ? ad.purchaseROAS.toFixed(2) + 'x' : '-'}</TableCell>
                 <TableCell className="text-right">{formatCurrency(ad.cpm)}</TableCell>
-                <TableCell className="text-right">{formatNumber(ad.impressions)}</TableCell>
-                <TableCell className="text-right">{formatNumber(ad.addsToCart)}</TableCell>
-                <TableCell className="text-right">{formatNumber(ad.checkoutsInitiated)}</TableCell>
+                <TableCell className="text-right">
+                    {formatNumber(ad.impressions)} / {formatNumber(ad.reach)} / {formatNumber(ad.clicks)}
+                </TableCell>
+                <TableCell className="text-right">
+                    {formatNumber(ad.orders)} / {formatNumber(ad.addsToCart)} / {formatNumber(ad.checkoutsInitiated)}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
