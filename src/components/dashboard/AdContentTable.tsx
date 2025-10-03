@@ -385,7 +385,6 @@ export default function AdContentTable() {
           <TableHeader>
             <TableRow>
               <TableHead className="w-[250px]">Ad name</TableHead>
-              <TableHead>Ad delivery</TableHead>
               <TableHead>Campaign name</TableHead>
               <TableHead>Ad set name</TableHead>
               <TableHead className="text-right">Total Revenue</TableHead>
@@ -402,11 +401,11 @@ export default function AdContentTable() {
                 <React.Fragment key={adName}>
                     {group.rows.map((ad, index) => (
                         <TableRow key={index}>
-                            <TableCell>{ad.adName}</TableCell>
                             <TableCell>
-                            <Badge variant={ad.adDelivery === 'active' ? 'default' : 'secondary'}>
-                                {ad.adDelivery}
-                            </Badge>
+                                <div>{ad.adName}</div>
+                                <Badge variant={ad.adDelivery === 'active' ? 'default' : 'secondary'}>
+                                    {ad.adDelivery}
+                                </Badge>
                             </TableCell>
                             <TableCell>{ad.campaignName}</TableCell>
                             <TableCell>{ad.adSetName}</TableCell>
@@ -435,7 +434,6 @@ export default function AdContentTable() {
                     ))}
                     <TableRow className="font-bold bg-muted/50">
                         <TableCell>Total for {adName}</TableCell>
-                        <TableCell></TableCell>
                         <TableCell></TableCell>
                         <TableCell></TableCell>
                         <TableCell className="text-right">{formatCurrency(group.total.totalRevenue)}</TableCell>
